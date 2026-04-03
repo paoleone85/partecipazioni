@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+
+<meta charset="UTF-8">
+
+<title>Paolo & Alessia</title>
+
+<style>
+
+body{
+margin:0;
+font-family: 'Georgia', serif;
+background:#f8f6f2;
+color:#333;
+text-align:center;
+overflow-x:hidden;
+}
+
+.section{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+opacity:0;
+transform:translateY(40px);
+transition:1.5s;
+}
+
+.show{
+opacity:1;
+transform:translateY(0);
+}
+
+h1{
+font-size:55px;
+font-weight:normal;
+margin:10px;
+}
+
+h2{
+font-weight:normal;
+letter-spacing:3px;
+}
+
+.button{
+
+padding:15px 35px;
+border:1px solid #c9a96e;
+background:none;
+margin-top:30px;
+cursor:pointer;
+font-size:18px;
+transition:.4s;
+
+}
+
+.button:hover{
+
+background:#c9a96e;
+color:white;
+
+}
+
+.line{
+
+width:120px;
+height:1px;
+background:#c9a96e;
+margin:25px;
+
+}
+
+.countdown{
+
+display:flex;
+gap:25px;
+font-size:22px;
+
+}
+
+.box{
+
+border:1px solid #c9a96e;
+padding:15px;
+min-width:80px;
+
+}
+
+.footer{
+
+margin-top:40px;
+font-style:italic;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="section show">
+
+<h1>Paolo La Storia</h1>
+
+<h2>&</h2>
+
+<h1>Alessia Desiato</h1>
+
+<h2>10 Ottobre 2026</h2>
+
+<button class="button" onclick="start()">Apri la partecipazione</button>
+
+</div>
+
+<div class="section" id="invito">
+
+<h2>annunciano il loro matrimonio</h2>
+
+<div class="line"></div>
+
+<h2>Sabato 10 Ottobre 2026</h2>
+
+<p>Cerimonia religiosa</p>
+
+<p>Ore 11:00</p>
+
+<p>Santuario Santa Maria del Canneto</p>
+
+<p>Roccavivara</p>
+
+<div class="line"></div>
+
+<p>Ricevimento presso</p>
+
+<h2>TraCieloeMare</h2>
+
+</div>
+
+<div class="section" id="count">
+
+<h2>Countdown al nostro Sì</h2>
+
+<div class="countdown">
+
+<div class="box">
+
+<div id="days"></div>
+
+GIORNI
+
+</div>
+
+<div class="box">
+
+<div id="hours"></div>
+
+ORE
+
+</div>
+
+<div class="box">
+
+<div id="minutes"></div>
+
+MINUTI
+
+</div>
+
+<div class="box">
+
+<div id="seconds"></div>
+
+SECONDI
+
+</div>
+
+</div>
+
+<div class="footer">
+
+Non vediamo l’ora di festeggiare con voi
+
+</div>
+
+</div>
+
+<audio id="music" loop>
+
+<source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+
+</audio>
+
+<script>
+
+function start(){
+
+document.getElementById("music").play();
+
+document.getElementById("invito").classList.add("show");
+
+document.getElementById("count").classList.add("show");
+
+window.scrollTo({
+
+top:window.innerHeight,
+
+behavior:"smooth"
+
+});
+
+}
+
+var wedding=new Date("Oct 10, 2026 11:00:00").getTime();
+
+setInterval(function(){
+
+var now=new Date().getTime();
+
+var diff=wedding-now;
+
+var d=Math.floor(diff/(1000*60*60*24));
+
+var h=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+
+var m=Math.floor((diff%(1000*60*60))/(1000*60));
+
+var s=Math.floor((diff%(1000*60))/1000);
+
+document.getElementById("days").innerHTML=d;
+
+document.getElementById("hours").innerHTML=h;
+
+document.getElementById("minutes").innerHTML=m;
+
+document.getElementById("seconds").innerHTML=s;
+
+},1000);
+
+</script>
+
+</body>
+
+</html>
